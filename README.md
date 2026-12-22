@@ -1,90 +1,115 @@
 # Qwen3-4B Text Summarizer
 
-An LLM-powered text summarization application built with **Qwen3-4B-Instruct-2507**, Hugging Face Transformers, and Gradio. Enter a passage of text and generate a concise summary through a simple interactive interface.
+A text summarization app powered by **Qwen/Qwen3-4B-Instruct-2507**, Hugging Face Transformers, and Gradio. Paste a passage into the interface and generate a concise, context-aware summary.
 
 ## Overview
 
-This project uses a pretrained instruction-tuned Qwen3 model for abstractive text summarization. Rather than training a model from scratch, it provides the model with a summarization instruction and uses its generated response as the summary.
+This project uses a pretrained instruction-tuned large language model (LLM) for prompt-based abstractive summarization. The model is loaded for inference; this repository does **not** train or fine-tune Qwen3.
 
-### Model
+## Model and stack
 
 - **Model:** [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
-- **Task:** Instruction-following text generation
-- **Framework:** Hugging Face Transformers
+- **Model task:** Instruction-following text generation
+- **Inference:** Hugging Face Transformers
 - **Interface:** Gradio
+- **Language:** Python
 
 ## How it works
 
-1. Load the pretrained Qwen3-4B-Instruct model using the Transformers `pipeline` API.
-2. Accept text from the Gradio textbox.
-3. Construct a user prompt asking the model to summarize the supplied text.
-4. Generate a response and display the summary in the Gradio interface.
+1. Load the pretrained Qwen3 model through the Transformers text-generation pipeline.
+2. Accept source text through a Gradio textbox.
+3. Send the text with a summarization instruction to the model.
+4. Display the generated summary in the Gradio interface.
 
-## Project structure
+The application uses deterministic generation settings and limits each response to 256 new tokens.
+
+## Repository structure
 
 ```text
 qwen3-text-summarizer/
-├── text_summarizer.ipynb   # Model loading, summarization function and Gradio demo
+├── app.py                 # Main Gradio application and inference logic
+├── text_summarizer.ipynb  # Notebook entry point
+├── requirements.txt       # Python dependencies
+├── .gitignore             # Files excluded from version control
+├── LICENSE                # Apache License 2.0
 └── README.md
 ```
 
-The notebook is the current implementation and starting point for running the project.
+## Setup and run locally
 
-## Requirements
-
-- Python 3.10 or newer
-- PyTorch
-- Transformers
-- Accelerate
-- Gradio
-
-Install the dependencies:
+### 1. Clone the repository
 
 ```bash
-pip install torch transformers accelerate gradio
+git clone https://github.com/Sifat192/qwen3-text-summarizer.git
+cd qwen3-text-summarizer
 ```
 
-For reproducible environments, use a compatible PyTorch build for your operating system and hardware. The model is downloaded from Hugging Face the first time it is loaded.
+### 2. Create and activate a virtual environment (recommended)
 
-## Run locally
+```bash
+python -m venv .venv
+```
 
-1. Clone the repository:
+Windows:
 
-   ```bash
-   git clone https://github.com/Sifat192/qwen3-text-summarizer.git
-   cd qwen3-text-summarizer
-   ```
+```bash
+.venv\Scripts\activate
+```
 
-2. Install the dependencies listed above.
+macOS/Linux:
 
-3. Open and run `text_summarizer.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab. Run the cells in order.
+```bash
+source .venv/bin/activate
+```
 
-4. The final cell launches the Gradio interface. Open the local URL printed by Gradio, enter text, and submit it to generate a summary.
+### 3. Install dependencies
 
-## Hardware considerations
+Install the PyTorch build appropriate for your system from the [official PyTorch instructions](https://pytorch.org/get-started/locally/), then install the remaining dependencies:
 
-Qwen3-4B is a 4-billion-parameter model. Loading and running it requires substantial memory, and performance depends on available system RAM, GPU memory, and the selected PyTorch configuration. A compatible GPU is recommended. The model weights are fetched from Hugging Face; they are not stored in this repository.
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch the app
+
+```bash
+python app.py
+```
+
+Open the local Gradio URL printed in your terminal.
+
+## Run in Google Colab / Jupyter
+
+The `text_summarizer.ipynb` notebook is a lightweight entry point. Clone or upload this repository into your notebook environment, install the dependencies, and run its cells. A GPU runtime is recommended.
+
+## Hardware and model download
+
+Qwen3-4B contains approximately four billion parameters and requires substantial memory. A compatible GPU is recommended; CPU inference may be very slow and may exceed available system memory. The model weights are downloaded from Hugging Face on first use and are **not** stored in this repository.
 
 ## Current scope
 
-- Pretrained-model inference (no training or fine-tuning).
+- Pretrained Qwen3 model inference.
 - Prompt-based abstractive summarization.
-- Interactive Gradio textbox interface.
+- Gradio user interface.
+- Basic empty-input validation and bounded response generation.
 
-## Future improvements
+## Possible next improvements
 
-- Add configurable summary lengths (short, medium, and detailed).
-- Add input validation and clearer error handling.
-- Configure generation limits and inference settings.
-- Move reusable application logic into a standalone `app.py`.
-- Add example inputs, output samples, and interface screenshots.
-- Add tests and pinned dependency versions.
+- Add selectable summary styles or lengths.
+- Add a maximum input size with a clear user-facing message.
+- Add example inputs and output screenshots.
+- Add automated tests for input validation and response extraction.
+- Add deployment instructions for Hugging Face Spaces.
 
 ## Acknowledgements
 
 - [Qwen](https://huggingface.co/Qwen) for the pretrained model.
 - [Hugging Face Transformers](https://github.com/huggingface/transformers) for model inference.
-- [Gradio](https://github.com/gradio-app/gradio) for the interactive interface.
+- [Gradio](https://github.com/gradio-app/gradio) for the interface.
+
+## License
+
+This project is distributed under the [Apache License 2.0](LICENSE).
 
 ---
 
